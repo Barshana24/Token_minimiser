@@ -112,26 +112,26 @@ Google's reviewers will test it. If they find a bug, you lose weeks. Go through 
 
 The single most important check: **after the text shrinks, does the website's send button still work?** Try this on ChatGPT, Claude, Gemini, and Perplexity. Each one is built differently.
 
-## Step 2. Write your details into the privacy policy
+## Step 2. Privacy policy — already done
 
-Open [docs/PRIVACY_POLICY.md](docs/PRIVACY_POLICY.md). Find these two placeholders and replace them:
+Your contact details are filled in, and the web version is generated. Nothing to write.
 
-- `TODO:CONTACT_EMAIL` → your email address
-- `TODO:PUBLISHER_NAME` → your name, or your company name
+## Step 3. Turn on GitHub Pages
 
-## Step 3. Put that privacy policy on the internet
+Google requires a public web link to the privacy policy. You cannot skip this.
 
-Google requires a public web link to it. You cannot skip this.
+1. Go to https://github.com/Barshana24/Token_minimiser/settings/pages
+2. Under **Source**, choose **Deploy from a branch**
+3. Branch: **main**, Folder: **/docs**
+4. Click **Save**
 
-Easiest free option:
+Wait 1 to 2 minutes, then open this in a private/incognito window:
 
-1. Make a free GitHub account if you don't have one.
-2. Create a new **public** repository.
-3. Upload this whole project folder to it.
-4. In the repository, go to Settings → Pages → turn Pages on.
-5. Your link will look like `https://yourname.github.io/promptshrink/docs/PRIVACY_POLICY.html`
+**https://barshana24.github.io/Token_minimiser/privacy-policy.html**
 
-Open that link in a private/incognito window to check it loads without asking you to log in. If it asks for a login, reviewers will reject you.
+It must load without asking you to log in. That's the URL you paste into the store form.
+
+If you ever edit `docs/PRIVACY_POLICY.md`, run `npm run docs` to regenerate the web version, then commit both files. That keeps the published page and the repo copy from disagreeing, which reviewers do check.
 
 ## Step 4. Take screenshots
 

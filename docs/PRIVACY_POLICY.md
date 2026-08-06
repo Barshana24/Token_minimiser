@@ -3,10 +3,11 @@
 **Last updated:** 26 July 2026
 **Applies to:** PromptShrink Chrome extension, version 1.0.0 and later
 
-> **Before you submit to the Chrome Web Store you must host this text at a public URL** (a GitHub Pages page, a Notion page set to public, or your own site all qualify) and paste that URL into the *Privacy* tab of the developer console. Replace the two placeholder items marked `TODO` below with your real details.
+> This document is published at
+> **https://barshana24.github.io/Token_minimiser/privacy-policy.html**
+> and that is the URL to paste into the *Privacy* tab of the store developer console.
 >
-> - `TODO:CONTACT_EMAIL` — a working contact address
-> - `TODO:PUBLISHER_NAME` — the name you publish under
+> The HTML version is generated from this file. After editing here, run `node scripts/build-docs.mjs` and commit both.
 
 ---
 
@@ -153,8 +154,9 @@ If a future version changes what data is handled, this document will be updated 
 
 Questions about this policy, or about the extension's data handling:
 
-- **Email:** `TODO:CONTACT_EMAIL`
-- **Publisher:** `TODO:PUBLISHER_NAME`
+- **Email:** barshanachatterjee@gmail.com
+- **Publisher:** Barshana Chatterjee
+- **Source code:** https://github.com/Barshana24/Token_minimiser
 
 ---
 

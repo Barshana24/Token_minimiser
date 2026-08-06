@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — PromptShrink</title>
+<meta name="description" content="How the PromptShrink Chrome extension handles your data. It runs locally and has no server.">
+<meta name="color-scheme" content="dark light">
+<style>
+:root {
+  --bg:#0f1115; --surface:#161a20; --line:#272d37; --text:#e8eaee;
+  --muted:#8b93a1; --accent:#4ade80; --accent-dim:#1f9d61;
+  --font: ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg:#fff; --surface:#f6f7f9; --line:#dde0e6; --text:#14171c; --muted:#5c6473; --accent:#1f9d61; }
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; padding:48px 20px 80px; background:var(--bg); color:var(--text);
+  font-family:var(--font); font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+.wrap { max-width:760px; margin:0 auto; }
+.brand { display:flex; align-items:center; gap:11px; margin-bottom:30px; }
+.mark { width:30px; height:30px; border-radius:8px; flex:0 0 auto;
+  background:linear-gradient(140deg,var(--accent),var(--accent-dim));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18); }
+.brand-name { font-weight:660; font-size:17px; letter-spacing:-.01em; }
+.brand a { color:inherit; text-decoration:none; }
+h1 { font-size:30px; line-height:1.25; letter-spacing:-.025em; margin:0 0 6px; }
+h2 { font-size:20px; letter-spacing:-.015em; margin:40px 0 10px; padding-top:6px; }
+h3 { font-size:16px; margin:26px 0 6px; }
+p { margin:0 0 14px; }
+a { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+a:hover { text-decoration-thickness:2px; }
+ul { margin:0 0 16px; padding-left:22px; }
+li { margin:5px 0; }
+hr { border:0; border-top:1px solid var(--line); margin:34px 0; }
+code { font-family:var(--mono); font-size:.87em; padding:2px 5px; border-radius:4px;
+  background:var(--surface); border:1px solid var(--line); }
+blockquote { margin:0 0 20px; padding:13px 16px; background:var(--surface);
+  border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:8px; }
+blockquote p { margin:0 0 8px; } blockquote p:last-child { margin:0; }
+.table-wrap { overflow-x:auto; margin:0 0 20px; }
+table { width:100%; border-collapse:collapse; font-size:14.5px; }
+th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-weight:640; color:var(--muted); font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; }
+tr:last-child td { border-bottom:0; }
+.foot { margin-top:50px; padding-top:18px; border-top:1px solid var(--line);
+  font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="brand-name"><a href="https://barshana24.github.io/Token_minimiser/">PromptShrink</a></span>
+  </div>
+<h1>PromptShrink Privacy Policy</h1>
+<p><strong>Last updated:</strong> 26 July 2026 <strong>Applies to:</strong> PromptShrink Chrome extension, version 1.0.0 and later</p>
+<blockquote><p>This document is published at</p>
+<p><strong>https://barshana24.github.io/Token_minimiser/privacy-policy.html</strong></p>
+<p>and that is the URL to paste into the <em>Privacy</em> tab of the store developer console.</p>
+<p></p>
+<p>The HTML version is generated from this file. After editing here, run <code>node scripts/build-docs.mjs</code> and commit both.</p></blockquote>
+<hr>
+<h2>The short version</h2>
+<p>PromptShrink runs entirely on your computer. It does not have a server. There is no account, no analytics, no telemetry, and no advertising.</p>
+<p>Your prompt text stays in your browser unless you personally turn on the optional Smart Compress feature and enter your own API key. That feature is off when you install the extension, and turning it on takes a deliberate action plus a separate Chrome permission prompt.</p>
+<p>Nothing PromptShrink stores is ever sold, rented, or shared with anyone.</p>
+<hr>
+<h2>What the extension can access</h2>
+<p>To do its job, PromptShrink reads the text in the text box you are working in, on the page you are looking at, at the moment you ask it to shrink something.</p>
+<p>That is the whole of it. It does not read other tabs, browsing history, cookies, passwords, or anything outside the text field you invoked it on.</p>
+<hr>
+<h2>What is processed, and where</h2>
+<h3>Local processing (always, and the default)</h3>
+<p>When you press the shortcut or click the Shrink chip:</p>
+<p>1. The extension reads the text in the focused field. 2. It rewrites that text in memory using the rule set bundled in the extension. 3. It writes the shorter text back into the same field.</p>
+<p>All three steps happen inside your browser. The text is not transmitted anywhere, and it is not written to disk. It exists in memory only for the moment the operation takes, plus one copy kept so the <strong>Undo</strong> button can restore your original. That copy is discarded when you navigate away, close the tab, or undo.</p>
+<h3>Smart Compress (optional, off by default)</h3>
+<p>Smart Compress is an extra pass that sends your shortened prompt to a third-party AI provider to compress it further. It is inactive until you do all of the following:</p>
+<p>1. Open Settings and switch <strong>Enable Smart Compress</strong> on. 2. Grant the separate Chrome permission prompt for network access to that provider. 3. Enter your own API key.</p>
+<p>While it is enabled, the text of prompts you choose to shrink is sent over HTTPS to whichever provider you selected:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Provider you select</th><th>Endpoint</th><th>Their policy</th></tr></thead>
+<tbody>
+<tr><td>OpenAI</td><td><code>https://api.openai.com/v1/chat/completions</code></td><td><a href="https://openai.com/policies/privacy-policy">https://openai.com/policies/privacy-policy</a></td></tr>
+<tr><td>Anthropic</td><td><code>https://api.anthropic.com/v1/messages</code></td><td><a href="https://www.anthropic.com/legal/privacy">https://www.anthropic.com/legal/privacy</a></td></tr>
+</tbody>
+</table></div>
+<p>Once that data reaches the provider, the provider's own privacy policy and your own agreement with them govern how it is handled. PromptShrink has no visibility into or control over that. Please read the relevant policy before enabling this feature.</p>
+<p>Even with Smart Compress on, the text still goes only to that provider, and never to us. We do not operate a server and could not receive it.</p>
+<p>Turning the toggle off stops all network activity immediately.</p>
+<hr>
+<h2>What is stored on your computer</h2>
+<p>All of it lives in <code>chrome.storage.local</code>, which is local to the one Chrome profile on the one machine.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Stored item</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>On/off state, compression strength, chip visibility</td><td>Remember your preferences</td></tr>
+<tr><td>Your site denylist</td><td>Know where not to run</td></tr>
+<tr><td>Smart Compress on/off, chosen provider, model name</td><td>Remember your configuration</td></tr>
+<tr><td>Your API key, if you entered one</td><td>Authenticate your own calls to your own provider account</td></tr>
+<tr><td>Running totals: number of prompts shrunk, estimated tokens before and after, the date counting started</td><td>Show the savings figure in the popup</td></tr>
+</tbody>
+</table></div>
+<h3>On the API key specifically</h3>
+<p>If you enter an API key, it is stored in <code>chrome.storage.local</code> and <strong>deliberately not</strong> in <code>chrome.storage.sync</code>.</p>
+<p>That distinction is the point. <code>chrome.storage.sync</code> would push the key through your Google account to every Chrome you are signed in to. Replicating a credential across your devices is not a decision this extension should quietly make for you, so it does not. The key stays on the machine where you typed it.</p>
+<p>The key is used for exactly one purpose: authenticating requests to the provider you chose. It is never transmitted anywhere else.</p>
+<h3>About the savings counter</h3>
+<p>The counter stores only totals: how many times you have used it, and estimated token counts before and after. It does not store your prompts, any part of your prompts, which sites you used it on, or when. Reset it any time in Settings.</p>
+<hr>
+<h2>What is never collected</h2>
+<p>To be explicit, because vagueness here is how policies mislead:</p>
+<ul>
+<li>No analytics or usage telemetry of any kind</li>
+<li>No crash or error reporting</li>
+<li>No advertising or advertising identifiers</li>
+<li>No browsing history, and no list of sites visited</li>
+<li>No name, email address, or account (there is no account to create)</li>
+<li>No copies of your prompts, on any server, ever</li>
+<li>No fingerprinting, and no unique installation identifier</li>
+<li>No third-party trackers, SDKs, or bundled remote code</li>
+</ul>
+<p>The extension makes exactly one kind of outbound request: the Smart Compress call, only when you have enabled it. There is no other network activity in the codebase, and you can verify that by searching the shipped source for <code>fetch</code>. It appears in one file, <code>lib/ai-rewrite.js</code>.</p>
+<hr>
+<h2>Chrome permissions, and why each one is needed</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Permission</th><th>Why it is required</th></tr></thead>
+<tbody>
+<tr><td><code>storage</code></td><td>Save your settings and the savings counter locally</td></tr>
+<tr><td><code>activeTab</code></td><td>Read and replace text in the field on the tab you are actively using, only when you invoke the extension</td></tr>
+<tr><td><code>scripting</code></td><td>Let the popup's <em>Send to page field</em> button place the shortened text into the page</td></tr>
+<tr><td><code>contextMenus</code></td><td>Add the right-click <em>Minimize this prompt</em> item</td></tr>
+<tr><td><code>&lt;all_urls&gt;</code> content script</td><td>Prompt boxes exist on every site, and new AI tools appear constantly. Rather than maintain a list of approved sites, the extension works anywhere. It reads a field's contents only at the moment you ask it to.</td></tr>
+<tr><td><code>api.openai.com</code>, <code>api.anthropic.com</code> (optional)</td><td>Requested only when you turn Smart Compress on. Not granted at install.</td></tr>
+</tbody>
+</table></div>
+<p>The broad content-script match is the permission most worth scrutinising, so to be precise about what it does and does not do: the script attaches listeners and does nothing else until you invoke it. It does not scrape pages, does not run in background tabs on its own initiative, and sends nothing anywhere.</p>
+<hr>
+<h2>Your control</h2>
+<ul>
+<li><strong>Stop it everywhere:</strong> the On/Off switch in the popup.</li>
+<li><strong>Stop it on one site:</strong> popup → <em>Turn off on this site</em>.</li>
+<li><strong>Prevent it running on sensitive sites:</strong> add domains to the denylist in Settings. Subdomains are covered automatically.</li>
+<li><strong>Delete the stored data:</strong> clear the savings counter in Settings, blank the API key field, or uninstall. Uninstalling removes everything the extension stored; Chrome deletes <code>chrome.storage.local</code> for a removed extension.</li>
+<li><strong>Stop all network activity:</strong> turn Smart Compress off, or revoke its permission at <code>chrome://extensions</code> → PromptShrink → Details → Site access.</li>
+</ul>
+<hr>
+<h2>Children</h2>
+<p>PromptShrink is a productivity tool for general audiences. It is not directed at children under 13 and does not knowingly collect information from them. Since it collects no personal information from anyone, there is nothing for us to hold or delete.</p>
+<hr>
+<h2>Data retention and deletion</h2>
+<p>There is no server, so there is nothing retained anywhere except on your own machine. Everything described above is deleted when you uninstall the extension or clear the extension's data through Chrome.</p>
+<hr>
+<h2>Changes to this policy</h2>
+<p>If a future version changes what data is handled, this document will be updated and the "Last updated" date changed. A change that would send data somewhere new will be off by default and will require your explicit action, as Smart Compress does today.</p>
+<hr>
+<h2>Contact</h2>
+<p>Questions about this policy, or about the extension's data handling:</p>
+<ul>
+<li><strong>Email:</strong> <a href="mailto:barshanachatterjee@gmail.com">barshanachatterjee@gmail.com</a></li>
+<li><strong>Publisher:</strong> Barshana Chatterjee</li>
+<li><strong>Source code:</strong> <a href="https://github.com/Barshana24/Token_minimiser">https://github.com/Barshana24/Token_minimiser</a></li>
+</ul>
+<hr>
+<h2>Chrome Web Store disclosure summary</h2>
+<p>For convenience, the answers to the developer console's data-use questionnaire:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Question</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td>Personally identifiable information</td><td>Not collected</td></tr>
+<tr><td>Health information</td><td>Not collected</td></tr>
+<tr><td>Financial and payment information</td><td>Not collected</td></tr>
+<tr><td>Authentication information</td><td>Not collected. The user's own API key is stored locally and never transmitted to the developer.</td></tr>
+<tr><td>Personal communications</td><td>Not collected. Prompt text is processed in memory and only leaves the browser if the user enables Smart Compress, in which case it goes to the user's chosen provider, not to the developer.</td></tr>
+<tr><td>Location</td><td>Not collected</td></tr>
+<tr><td>Web history</td><td>Not collected</td></tr>
+<tr><td>User activity</td><td>Not collected. Aggregate counters are stored locally only.</td></tr>
+<tr><td>Website content</td><td>Not collected. Field text is read transiently on user invocation and never transmitted to the developer.</td></tr>
+<tr><td>Sold or transferred to third parties</td><td>No</td></tr>
+<tr><td>Used or transferred for purposes unrelated to the item's core functionality</td><td>No</td></tr>
+<tr><td>Used or transferred to determine creditworthiness or for lending</td><td>No</td></tr>
+</tbody>
+</table></div>
+  <div class="foot">
+    <a href="https://github.com/Barshana24/Token_minimiser">Source code on GitHub</a> · MIT licensed
+  </div>
+</div>
+</body>
+</html>
