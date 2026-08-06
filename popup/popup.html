@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PromptShrink</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="brand-name">PromptShrink</span>
+    </div>
+    <label class="switch" title="Turn PromptShrink on or off everywhere">
+      <input type="checkbox" id="enabled">
+      <span class="track" aria-hidden="true"></span>
+      <span class="switch-label" id="enabledLabel">On</span>
+    </label>
+  </header>
+
+  <section class="savings" aria-label="Lifetime savings">
+    <div class="savings-main">
+      <span class="savings-number" id="statSaved">0</span>
+      <span class="savings-unit">tokens saved</span>
+    </div>
+    <div class="savings-sub" id="statSub">No prompts shrunk yet.</div>
+  </section>
+
+  <section class="pane">
+    <div class="pane-head">
+      <label for="input" class="pane-title">Paste a prompt</label>
+      <span class="counter" id="inputCount">0 tokens</span>
+    </div>
+    <textarea id="input" rows="5" spellcheck="false"
+      placeholder="Paste any prompt here to shrink it, or press Ctrl+Shift+M directly inside a chat box on any site."></textarea>
+
+    <div class="row">
+      <div class="seg" role="group" aria-label="Compression strength">
+        <button type="button" class="seg-btn" data-tier="light">Light</button>
+        <button type="button" class="seg-btn" data-tier="balanced">Balanced</button>
+        <button type="button" class="seg-btn" data-tier="aggressive">Max</button>
+      </div>
+      <button type="button" id="shrink" class="primary">Shrink</button>
+    </div>
+
+    <div class="result" id="result" hidden>
+      <div class="result-head">
+        <span class="result-delta" id="resultDelta"></span>
+        <span class="result-meta" id="resultMeta"></span>
+      </div>
+      <textarea id="output" rows="5" spellcheck="false" readonly></textarea>
+      <div class="warn" id="resultWarn" hidden></div>
+      <div class="row tight">
+        <button type="button" id="copy" class="primary">Copy</button>
+        <button type="button" id="replace" class="ghost">Send to page field</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <button type="button" id="openOptions" class="link">Settings</button>
+    <span class="dot" aria-hidden="true">·</span>
+    <button type="button" id="disableSite" class="link">Turn off on this site</button>
+  </footer>
+
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <script src="../lib/rules.js"></script>
+  <script src="../lib/tokenizer.js"></script>
+  <script src="../lib/compressor.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

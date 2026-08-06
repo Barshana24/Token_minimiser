@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PromptShrink Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="welcome" id="welcome" hidden>
+    <strong>PromptShrink is installed.</strong>
+    Open any AI chat, type a prompt, then press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>
+    or click the <em>Shrink</em> chip above the text box. Everything below is optional.
+  </div>
+
+  <header class="page-head">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <h1>PromptShrink</h1>
+    </div>
+    <p class="tagline">Fewer tokens per prompt, same instructions.</p>
+  </header>
+
+  <section class="card">
+    <h2>Basics</h2>
+
+    <div class="field row-field">
+      <div>
+        <label for="enabled" class="label">Enable PromptShrink</label>
+        <p class="hint">Turns off the floating button and the keyboard shortcut everywhere.</p>
+      </div>
+      <input type="checkbox" id="enabled" class="check">
+    </div>
+
+    <div class="field row-field">
+      <div>
+        <label for="showFloatingButton" class="label">Show the floating Shrink chip</label>
+        <p class="hint">Uncheck if you would rather only use <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> and the popup.</p>
+      </div>
+      <input type="checkbox" id="showFloatingButton" class="check">
+    </div>
+
+    <div class="field">
+      <span class="label">Compression strength</span>
+      <div class="tiers" role="radiogroup" aria-label="Compression strength">
+        <label class="tier">
+          <input type="radio" name="tier" value="light">
+          <span class="tier-body">
+            <span class="tier-name">Light</span>
+            <span class="tier-desc">Drops greetings, “could you please”, and sign-offs. Zero risk of meaning change.</span>
+          </span>
+        </label>
+        <label class="tier">
+          <input type="radio" name="tier" value="balanced">
+          <span class="tier-body">
+            <span class="tier-name">Balanced <span class="pill">recommended</span></span>
+            <span class="tier-desc">Also rewrites wordy phrases (“in order to” → “to”) and removes repeated sentences.</span>
+          </span>
+        </label>
+        <label class="tier">
+          <input type="radio" name="tier" value="aggressive">
+          <span class="tier-body">
+            <span class="tier-name">Max</span>
+            <span class="tier-desc">Also strips hedge words (very, really, just, basically). Tone flattens slightly.</span>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="preview" class="label">Try it</label>
+      <p class="hint">Type here to see exactly what the current strength does. Nothing is sent anywhere.</p>
+      <textarea id="preview" rows="3" spellcheck="false">Hi there, I was wondering if you could please help me out. In order to finish my report, due to the fact that the deadline is tomorrow, I really need a summary of the attached notes. Thanks so much!</textarea>
+      <div class="preview-out">
+        <div class="preview-meta" id="previewMeta"></div>
+        <div class="preview-text" id="previewText"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Smart Compress <span class="pill pill-muted">optional</span></h2>
+    <p class="card-intro">
+      Runs your already-shrunk prompt through a model you pay for, to squeeze it further.
+      It uses <strong>your own API key</strong>, stored only on this computer.
+      Leave this off and PromptShrink stays fully offline — nothing ever leaves your browser.
+    </p>
+
+    <div class="field row-field">
+      <div>
+        <label for="smartEnabled" class="label">Enable Smart Compress</label>
+        <p class="hint">When on, prompt text is sent to the provider below. Your API usage is billed to you.</p>
+      </div>
+      <input type="checkbox" id="smartEnabled" class="check">
+    </div>
+
+    <div class="smart-body" id="smartBody">
+      <div class="field">
+        <label for="provider" class="label">Provider</label>
+        <select id="provider" class="input">
+          <option value="openai">OpenAI</option>
+          <option value="anthropic">Anthropic</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="apiKey" class="label">API key</label>
+        <div class="key-row">
+          <input type="password" id="apiKey" class="input" autocomplete="off" spellcheck="false" placeholder="sk-…">
+          <button type="button" id="toggleKey" class="ghost small">Show</button>
+        </div>
+        <p class="hint" id="keyHint"></p>
+      </div>
+
+      <div class="field">
+        <label for="model" class="label">Model</label>
+        <input type="text" id="model" class="input" autocomplete="off" spellcheck="false" placeholder="gpt-4o-mini">
+        <p class="hint">Leave blank to use a fast, inexpensive default. Any chat model the provider offers works.</p>
+      </div>
+
+      <div class="field">
+        <button type="button" id="testKey" class="primary">Test connection</button>
+        <div class="test-result" id="testResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Sites</h2>
+    <div class="field">
+      <label for="denylist" class="label">Never run on these sites</label>
+      <p class="hint">One domain per line. Subdomains are included automatically, so <code>example.com</code> also covers <code>app.example.com</code>.</p>
+      <textarea id="denylist" rows="4" spellcheck="false" placeholder="mybank.com&#10;internal.company.net"></textarea>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Your savings</h2>
+    <div class="stats" id="stats"></div>
+    <button type="button" id="resetStats" class="ghost">Reset counter</button>
+  </section>
+
+  <footer class="page-foot">
+    <span id="saveState" class="save-state"></span>
+    <span class="version" id="version"></span>
+  </footer>
+</div>
+
+<script src="../lib/rules.js"></script>
+<script src="../lib/tokenizer.js"></script>
+<script src="../lib/compressor.js"></script>
+<script src="../lib/storage.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "promptshrink",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension that shrinks prompts before you send them to any AI chatbot.",
+  "scripts": {
+    "test": "node --test",
+    "icons": "python scripts/make-icons.py",
+    "build": "node scripts/build.mjs",
+    "release": "npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=20.15"
+  }
+}
