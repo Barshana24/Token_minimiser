@@ -166,3 +166,14 @@ test('compression never increases token count', () => {
     assert.ok(result.compressedTokens <= result.originalTokens, `Expected compression not to grow tokens for: ${s}`);
   }
 });
+
+test('balanced tier compresses newly added wordy phrases', () => {
+  const input = "Prior to the release, and subsequent to testing, we are in the process of writing docs. It goes without saying that, as a general rule, we ship by means of small increments.";
+  const result = compress(input, { aggressiveness: 'balanced' });
+  assert.match(result.text, /\bbefore\b/i);
+  assert.match(result.text, /\bafter\b/i);
+  assert.doesNotMatch(result.text, /prior to/i);
+  assert.doesNotMatch(result.text, /subsequent to/i);
+  assert.doesNotMatch(result.text, /in the process of/i);
+  assert.doesNotMatch(result.text, /it goes without saying that/i);
+});
